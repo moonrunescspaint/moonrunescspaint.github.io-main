@@ -50,6 +50,7 @@
         </div>
       </div>
     </div>
+    
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4190910180759514"
     crossorigin="anonymous"></script>
     <!-- Horizontal -->
@@ -62,13 +63,15 @@
     </script>
     
     <hr>
+    <div id='commentHead'>
+      <span id='commentHeader'>/psb/ - Prisounebound</span>
     <div id='formSection'>
         <?php
           echo "<form method='POST' action='".setComments($conn)."'>
               <input type='textarea' name='uid' placeholder='Anonymous' value=''><button type='submit' name='commentSubmit'>Post</button>
               <input type='hidden' name='date' value='".date('Y-m-d H:i:s')."'>
               <input type='hidden' name='uniqid'>
-              <textarea name='message'></textarea>
+              <textarea id='formArea' name='message'></textarea>
           </form>";    
         ?>
     </div>

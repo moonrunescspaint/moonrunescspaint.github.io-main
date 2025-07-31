@@ -8,7 +8,10 @@ function setComments($conn) {
         }
         $date = $_POST['date'];
         if (empty($message = $_POST['message'])) {
-            echo "Error: This field is required to comment.";
+            echo "<div class='errorMessage'>";
+                echo "Error: Message field is required to comment.";
+            echo "</div>";
+            return;
         } else {
         $message = $_POST['message'];
         }
@@ -33,14 +36,12 @@ function getComments($conn) {
             echo "<div class='commentDate'>";
                 echo $row['date'];
             echo "</div>";
-            echo "<div id='uniqid'>";
+            echo "<div class='uniqid' id='p".$row['uniqid']."'>";
                 echo "<span class='usersComment'>";
                     echo 'No.';
                 echo "</span>";    
-                echo "<span class='postNum'>";
-                    echo "<a href='{$row['uniqid']}' class='id' title='Reply to this post'>";
+                echo "<span class='postNum' title='Reply to this post'>";
                         echo $row['uniqid'];
-                    echo "</a>";
                 echo "</span>";
             echo "</div>";
             echo "<div class='commentContent'>";

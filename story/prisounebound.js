@@ -128,12 +128,13 @@ async function fetchData() {
 
 }
 
-async function renderPage(pages) {
+async function renderPage(pages, commentBoxes, commands) {
 
+    console.log(`This website was made possible by the helping hand of Grant Gryczan, SeymourSchlong, and other helpful contributors!\n\nThank you to the inspiration of MSPFA to make all of this become reality.\n\nAnd thank you, dear readers, for getting us to where we are now!`)
 
-    const magic = {};
-    magic.magic = magic;
-    console.log(magic);
+    const fishMagic = {};
+    fishMagic.fishMagic = fishMagic;
+    console.log(fishMagic);
 
     const searchParams = new URLSearchParams(window.location.search);
     const pageNum = Number(searchParams.get('p'));
@@ -152,22 +153,32 @@ async function renderPage(pages) {
         page.c = "==>"
     }
 
+    let pageBody = page.b
     const commandSpan = document.createElement('span');
     const commandId = document.getElementById("command");
     commandId.appendChild(commandSpan);
     commandSpan.textContent = page.c;
 
+    /* Replacements */
+    if (!pageBody.includes("ʚʘ͜͡))❨")) {
+        console.log("No ʚʘ͜͡))❨, Sorry Junicefan");
+    } else {
+        console.log("ʚʘ͜͡))❨ FISH");
+        pageBody = page.b.replaceAll("ʚʘ͜͡))❨", `<span class="fish">ʚʘ͜͡))❨</span>`)
+    }
+
+
     const content = document.createElement('span');
     const contentId = document.getElementById("content");
     contentId.appendChild(content);
-    content.append(parseBBCode(page.b));
+    content.append(parseBBCode(pageBody));
 
     if(nextPage !== undefined) {
         const div = document.querySelector('.links');
         div.className = "links";
         div.append('> ');
         const link = document.createElement('a')
-        link.href = `prisounebound.html?p=${pageNum + 1}`
+        link.href = `prisounebound.php?p=${pageNum + 1}`
         link.textContent = nextPage.c;
         div.append(link);
     }
@@ -178,7 +189,7 @@ async function renderPage(pages) {
     logLink.href = `PBLog.html`
     logLink.textContent = `Story Log`;
     const goBack = document.createElement('a');
-    goBack.href = `prisounebound.html?p=${pageNum - 1}`;
+    goBack.href = `prisounebound.php?p=${pageNum - 1}`;
     goBack.textContent = 'Go back';
     footLinks.append(logLink);
     if (pageNum === 1) {
@@ -189,5 +200,59 @@ async function renderPage(pages) {
     }
     footLinks.append(goBack);
 
+    const fishSpans = document.querySelectorAll("span.fish");
+    const fishSound = new Audio('https://file.garden/ZXENUjtcLzaPWMyp/Music/Fish%20Sound%20Effect.mp3')
 
+    for (let i = 0; i < fishSpans.length; i++) {
+        fishSpans[i].addEventListener('mouseover', function() {
+            fishSound.play();
+        })
+    }
+    comments(commentBoxes)
+
+}
+
+function comments(commentBoxes) {
+    
+    const comments = document.querySelectorAll('.commentBox')
+    const postNums = [...document.querySelectorAll('span.postNum')].map(span => span.textContent);
+    
+
+    for (let i = 0; i < comments.length; i++) {
+        const commentBox = comments[i];
+        const commentContent = commentBox.querySelector('blockquote.postMessage');
+        const lines = commentContent.innerText.split("\n");
+        commentContent.textContent = ''
+
+        for (let j = 0; j < lines.length; j++) {
+
+            const line = lines[j];
+            const replyId = line.slice(2).trim()
+
+            if (j != 0) {
+                commentContent.append(document.createElement('br'))
+            }
+
+            if (line.startsWith('>>') && postNums.includes(replyId)) {
+                const replyLink = document.createElement('a');
+                replyLink.className = 'quoteReply';
+                replyLink.href = `#p${replyId}`;
+                replyLink.append(line);
+                commentContent.append(replyLink);
+
+            } else if (line.startsWith('>')) {
+                const quoteText = document.createElement('span')
+                quoteText.className = 'greentext'
+                quoteText.textContent = line
+                quoteText.style.color = '#789922'
+                commentContent.append(quoteText)
+            } else {
+                commentContent.append(line)
+            }
+
+            const form = document.querySelector('textarea')
+            
+        }
+
+    }
 }
