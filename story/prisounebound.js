@@ -196,7 +196,7 @@ async function renderPage(pages, commentBoxes, commands) {
     logLink.href = `PBLog.html`
     logLink.textContent = `Story Log`;
     const goBack = document.createElement('a');
-    goBack.href = `prisounebound.php?p=${pageNum - 1}`;
+    goBack.href = `prisounebound.html?p=${pageNum - 1}`;
     goBack.textContent = 'Go back';
     footLinks.append(logLink);
     if (pageNum === 1) {
