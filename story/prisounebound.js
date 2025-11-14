@@ -147,6 +147,13 @@ async function renderPage(pages, commentBoxes, commands) {
 
     if (nextPage?.c === "") {
         nextPage.c = "==>"
+    } else if (nextPage?.c ==="Junice: Dream of angels.") {
+        nextPage.c = ""
+    }
+
+    if (pageNum == 261428) {
+        console.log('https://file.garden/ZXENUjtcLzaPWMyp/junicedream.png')
+        console.log("\n\nI hang suspended floating in the middle of paradox space.\n\nIm cold to the touch and my mind races with the screams of thousands who died due to my inability to save.\n\nJust as the dream demon warned me — The moons were doomed from the very start, and the breath of life has been stripped from its very core.\n\nI must guide the session anew and ensure their safety.\n\nThe Angels look after me as I complete my mission...\n\nI bathe in the glorious light of Sheol, he will watch over us all and bring about judgement to those who wrong us.\n\nAlthough harm may come our way by hands of the unrighteous, he will smite them in his divinity and compensate us gloriously.\n\nOur suffering will not be in vain.\n\nI trust in you Sheol, though I fear for my life with you near.")
     }
 
     if (page.c === "") {
@@ -178,7 +185,7 @@ async function renderPage(pages, commentBoxes, commands) {
         div.className = "links";
         div.append('> ');
         const link = document.createElement('a')
-        link.href = `prisounebound.php?p=${pageNum + 1}`
+        link.href = `prisounebound.html?p=${pageNum + 1}`
         link.textContent = nextPage.c;
         div.append(link);
     }
